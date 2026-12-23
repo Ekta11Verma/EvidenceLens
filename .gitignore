@@ -1,0 +1,20 @@
+# Local environment and credentials
+.venv/
+venv/
+.env
+.env.*
+.streamlit/secrets.toml
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Study data, database sidecars, exports and archives
+*.db
+*.db-*
+*.sqlite*
+*.csv
+*.xlsx
+*.zip
+technical_data_with_outputs/
+user_evaluation_outputs/
