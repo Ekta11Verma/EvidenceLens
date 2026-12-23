@@ -2,16 +2,39 @@
 
 EvidenceLens is an MSc research prototype that checks factual claims against English Wikipedia. It shows the sentences behind each result, their relevance scores and links to the original articles so readers can judge the evidence themselves.
 
-For example, given **“The NHS was founded in 1948”**, the app searches for relevant articles and compares the dates and wording in the retrieved sentences with the claim.
+## Example claim
 
-## How it works
+**“The capital of France is Paris.”** EvidenceLens classified this claim as **Supported**. The strongest match came from *List of capitals of France*, which names Paris as the capital and gives the historical context.
+
+![EvidenceLens showing the prepared claim about Paris and the Check Claim button](images/prepared-claim.png)
+
+![Supported verdict with a relevance score of 0.655 for the strongest matching sentence](images/outcome.png)
+
+<details>
+<summary>See the claim analysis and all five evidence sentences</summary>
+
+The analyser classified the statement as a checkable factual claim.
+
+![Claim Analysis panel showing the claim type and checkability](images/claim-analysis.png)
+
+The relevance score measures word overlap. It does not estimate the probability that a claim is true. For example, the fourth result mentions Paris and France but describes a football club. The prototype incorrectly marked it as supporting evidence.
+
+![Five ranked Wikipedia sentences with article links, relevance scores and evidence labels](images/wikipedia-evidence.png)
+
+</details>
+
+## System architecture
+
+![Streamlit passes a claim to the analyser, Wikipedia retriever and evidence scorer. SQLite stores results and feedback for evaluation.](images/system-architecture.png)
+
+[View the full-size architecture diagram](images/system-architecture.png)
 
 1. The claim analyser screens out questions, subjective statements and very short inputs.
 2. The retriever queries the Wikipedia API and splits article extracts into sentences.
 3. The scoring module ranks sentences using cosine similarity over word counts. It checks overlapping terms, conflicting numbers, negation and simple relationships.
 4. The Streamlit app displays **Supported**, **Contradicted** or **Insufficient evidence** alongside the highest-ranked sentences. Inputs that fail the first step receive **Not checkable**.
 
-The rules can miss context. A conflicting date can refer to a different event, and a failed search can leave the app without usable evidence. Review the linked sources before drawing conclusions.
+SQLite stores the claim, ranked evidence, outcome and user feedback locally. The evaluation scripts use these records to compare predictions with reference labels and summarise user responses.
 
 ## Evaluation results
 
