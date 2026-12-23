@@ -13,6 +13,20 @@ For example, given **“The NHS was founded in 1948”**, the app searches for r
 
 The rules can miss context. A conflicting date can refer to a different event, and a failed search can leave the app without usable evidence. Review the linked sources before drawing conclusions.
 
+## Evaluation results
+
+EvidenceLens matched the reference label for **60 of 100 claims** in the technical evaluation. It recognised supported claims most often and struggled most when the evidence was insufficient.
+
+| Reference label | Correct / tested | Recall |
+| --- | ---: | ---: |
+| Supported | 26 / 34 | 76.5% |
+| Contradicted | 19 / 33 | 57.6% |
+| Insufficient evidence | 15 / 33 | 45.5% |
+
+The most common error was giving a *Supported* verdict for claims with insufficient evidence. This happened in 14 of the 33 such cases. A next step is to test whether stricter checks on dates and relationships reduce these false positives.
+
+In a separate user study, **10 participants** submitted **81 task responses**. Asked “Was the evidence useful?”, they answered **Yes** 46 times, **Partly** 18 times and **No** 17 times. These responses measure perceived usefulness across repeated tasks, separately from the accuracy test.
+
 ## Run locally on macOS or Linux
 
 From the project folder, run these commands with Python 3 installed.
